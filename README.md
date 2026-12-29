@@ -1,6 +1,6 @@
 # Juhyun Kang (강주현)
 
-**AI Engineer · FDE · AX** | AI의 답은 근거로 제한하고, 실행은 규칙으로 묶고, 실패하면 되돌릴 수 있게 운영합니다
+**AI Engineer · FDE · AX** | 고객의 요구를 구현할 조건으로 바꾸고, AI의 답은 근거로 확인합니다
 
 📍 Seoul, Korea · 🎓 세종대학교 컴퓨터공학과 (2019.03–2026.02, 졸업) · 📱 iOS / Android
 
@@ -32,24 +32,6 @@ React Native 프론트엔드 개발자로 AI 펫닥터와 Healing Sound를 개�
 ---
 
 ## 🚀 Featured Projects
-
-### Juhkang Lab — 근거로 답하고, 실패하면 되돌리는 AI 운영 플랫폼
-
-> **개인 프로젝트 · 2026.11 – 현재 · 운영 중** | 집 Windows 데스크탑 한 대에서 여러 AI·웹 프로젝트를 배포하고 복구합니다. 프로젝트 기록을 지식 그래프로 잇고, 찾은 근거로만 답하는 GraphRAG를 프레임워크 없이 구현했습니다. 질문 25개를 3번씩 물은 자체 시험에서 **75번 중 71번(94.7%)** 맞았습니다.
-
-| 답변 정확도 | 응답 시간(중앙값) | 질문당 비용(추정) | 병합 → 릴리스(중앙값, 16회) |
-|:---:|:---:|:---:|:---:|
-| **94.7%** | **1.8초** | **약 $0.002** | **5.3분** |
-
-<sub>2026-12-28, 개선에 사용한 질문으로 측정했습니다. [시험 조건과 한계](https://github.com/juhyunk0820/lab/blob/main/docs/graphrag.md#확인한-것과-못-한-것)</sub>
-
-`GraphRAG` `Knowledge Graph` `Structured Output` `LLM Evaluation` `Self-hosted CD` `Rollback`
-
-<img src="https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=nextdotjs&logoColor=white" alt="Next.js" /> <img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript" /> <img src="https://img.shields.io/badge/OpenAI_API-412991?style=for-the-badge" alt="OpenAI API" /> <img src="https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white" alt="PostgreSQL" /> <img src="https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Docker" />
-
-**[데모 열기](https://juhkang-lab.tail85afb5.ts.net/)** · **[지식 그래프](https://juhkang-lab.tail85afb5.ts.net/projects/lab-graph)** · **[코드](https://github.com/juhyunk0820/lab)** · **[노션 포트폴리오](https://juhyunkang-portfolio.notion.site/)**
-
----
 
 ### KIS AI Trading · AI가 읽은 기사부터 모의 주문의 체결까지
 
@@ -87,6 +69,23 @@ React Native 프론트엔드 개발자로 AI 펫닥터와 Healing Sound를 개�
 
 ---
 
+### Juhkang Lab — 근거로 답하고, 실패하면 되돌리는 AI 운영 플랫폼
+
+> **개인 프로젝트 · 2026.11 – 현재 · 운영 중** | 집 Windows 데스크탑 한 대에서 여러 AI·웹 프로젝트를 배포하고 복구합니다. 프로젝트 기록을 지식 그래프로 잇고, 찾은 근거로만 답하는 GraphRAG를 프레임워크 없이 구현했습니다. 질문 25개를 3번씩 물은 자체 시험에서 **75번 중 71번(94.7%)** 맞았습니다.
+
+| 답변 정확도 | 응답 시간(중앙값) | 질문당 비용(추정) | 병합 → 릴리스(중앙값, 16회) |
+|:---:|:---:|:---:|:---:|
+| **94.7%** | **1.8초** | **약 $0.002** | **5.3분** |
+
+<sub>2026-12-28, 개선에 사용한 질문으로 측정했습니다. [시험 조건과 한계](https://github.com/juhyunk0820/lab/blob/main/docs/graphrag.md#확인한-것과-못-한-것)</sub>
+
+`GraphRAG` `Knowledge Graph` `Structured Output` `LLM Evaluation` `Self-hosted CD` `Rollback`
+
+<img src="https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=nextdotjs&logoColor=white" alt="Next.js" /> <img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript" /> <img src="https://img.shields.io/badge/OpenAI_API-412991?style=for-the-badge" alt="OpenAI API" /> <img src="https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white" alt="PostgreSQL" /> <img src="https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Docker" />
+
+**[데모 열기](https://juhkang-lab.tail85afb5.ts.net/)** · **[지식 그래프](https://juhkang-lab.tail85afb5.ts.net/projects/lab-graph)** · **[코드](https://github.com/juhyunk0820/lab)** · **[노션 포트폴리오](https://juhyunkang-portfolio.notion.site/)**
+
+---
 
 ## 🛠 Tech Stack
 
