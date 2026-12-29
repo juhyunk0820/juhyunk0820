@@ -69,21 +69,19 @@ React Native 프론트엔드 개발자로 AI 펫닥터와 Healing Sound를 개�
 
 ---
 
-### Juhkang Lab — 근거로 답하고, 실패하면 되돌리는 AI 운영 플랫폼
+### Juhkang Lab — 스스로 복구하는 홈랩과 직접 만든 GraphRAG
 
-> **개인 프로젝트 · 2026.11 – 현재 · 운영 중** | 집 Windows 데스크탑 한 대에서 여러 AI·웹 프로젝트를 배포하고 복구합니다. 프로젝트 기록을 지식 그래프로 잇고, 찾은 근거로만 답하는 GraphRAG를 프레임워크 없이 구현했습니다. 질문 25개를 3번씩 물은 자체 시험에서 **75번 중 71번(94.7%)** 맞았습니다.
+> **2026.11 – 현재 · 1인 기획·인프라·보안·GraphRAG·웹** · 집 Windows 데스크탑 한 대에서 공개 운영 중
 
-| 답변 정확도 | 응답 시간(중앙값) | 질문당 비용(추정) | 병합 → 릴리스(중앙값, 16회) |
-|:---:|:---:|:---:|:---:|
-| **94.7%** | **1.8초** | **약 $0.002** | **5.3분** |
+![Next.js 16](https://img.shields.io/badge/Next.js%2016-000000?style=flat-square&logo=nextdotjs&logoColor=white) ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-335875?style=flat-square&logo=postgresql&logoColor=white) ![Docker Compose](https://img.shields.io/badge/Docker%20Compose-146AB6?style=flat-square&logo=docker&logoColor=white) ![GitHub Actions](https://img.shields.io/badge/GitHub%20Actions-1F6FBF?style=flat-square&logo=githubactions&logoColor=white) ![OpenAI API](https://img.shields.io/badge/OpenAI%20API-16564E?style=flat-square)
 
-<sub>2026-12-28, 개선에 사용한 질문으로 측정했습니다. [시험 조건과 한계](https://github.com/juhyunk0820/lab/blob/main/docs/graphrag.md#확인한-것과-못-한-것)</sub>
+- **[Zero-Framework GraphRAG](https://github.com/juhyunk0820/lab/blob/main/docs/graphrag.md)** · 노드 8종·관계 10종 온톨로지부터 출발점 탐색, 근거 번호 검증까지 그래프 DB와 프레임워크 없이 구현했습니다. 의미 단절, 허브 노드 쏠림, 두 조건의 교집합, 근거 없는 문장을 각각 코드로 막았습니다.
+- **[무포트 공개와 격리](https://github.com/juhyunk0820/lab/blob/main/docs/tailscale-funnel.md)** · 공유기 포트를 열지 않고 Tailscale Funnel로 HTTPS를 냅니다. 프로젝트마다 Compose, DB 볼륨, 배포 작업을 나눠 Lab을 멈춰도 KIS 거래 서버는 계속 돕니다.
+- **[무결성 CI/CD와 자동 롤백](https://github.com/juhyunk0820/lab/blob/main/docs/delivery.md)** · `commit`·`imageId`·`sha256`이 모두 맞는 이미지만 받아 후보의 HTTP 응답을 확인한 뒤 교체하고, 실패하면 이전 이미지로 되돌립니다.
+- **[HTTP 복구 감시기](https://github.com/juhyunk0820/lab/blob/main/ops/recovery/README.md)** · 응답이 멈춘 컨테이너만 재시작합니다. 이미지 ID, 라벨, 포트가 모두 맞을 때만 움직입니다.
+- **AX 자동화** · KIS 운용 결과는 계좌 금액 없이 5분마다, 프로젝트 소개는 README의 바뀐 줄을 확인하고 승인하면 게시됩니다.
 
-`GraphRAG` `Knowledge Graph` `Structured Output` `LLM Evaluation` `Self-hosted CD` `Rollback`
-
-<img src="https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=nextdotjs&logoColor=white" alt="Next.js" /> <img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript" /> <img src="https://img.shields.io/badge/OpenAI_API-412991?style=for-the-badge" alt="OpenAI API" /> <img src="https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white" alt="PostgreSQL" /> <img src="https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Docker" />
-
-**[데모 열기](https://juhkang-lab.tail85afb5.ts.net/)** · **[지식 그래프](https://juhkang-lab.tail85afb5.ts.net/projects/lab-graph)** · **[코드](https://github.com/juhyunk0820/lab)** · **[노션 포트폴리오](https://juhyunkang-portfolio.notion.site/)**
+[사이트](https://juhkang-lab.tail85afb5.ts.net/) · [지식 그래프](https://juhkang-lab.tail85afb5.ts.net/projects/lab-graph) · [소스와 테스트](https://github.com/juhyunk0820/lab)
 
 ---
 
@@ -132,7 +130,7 @@ RAG · GraphRAG · MCP · WebSocket · SQLite · Flask REST API · LightGBM (팀
 
 | Project | Description | Tech | Link |
 |---------|-------------|------|------|
-| **Juhkang Lab** | 홈 서버 배포·복구와 GraphRAG · **운영 중** | Next.js, PostgreSQL, OpenAI API, Docker | [Demo](https://juhkang-lab.tail85afb5.ts.net/) · [Repo](https://github.com/juhyunk0820/lab) |
+| **Juhkang Lab** | 스스로 복구하는 홈랩과 직접 만든 GraphRAG · **운영 중** | Next.js, PostgreSQL, OpenAI API, Docker | [Demo](https://juhkang-lab.tail85afb5.ts.net/) · [Repo](https://github.com/juhyunk0820/lab) |
 | **KIS AI Trading** | 국내·미국 모의 운용의 AI 판단 근거 추적과 검증 | TypeScript, PostgreSQL, GraphRAG, MCP, LLMOps | [Repo](https://github.com/juhyunk0820/kis-ai-trading) · [Demo](https://juhkang-lab.tail85afb5.ts.net/projects/kis-ai-trading) |
 | **아라드리서치** | 게임 패치 근거 검색 · 고정 질문 36개 중 상위 3개 문서에 정답 근거가 든 질문 **4개 → 36개** | Python, Cloudflare Workers, BM25, RAG | [Service](https://aradrsh.xyz/) |
 | **AI 펫닥터** | 대모산개발단 프리랜서 · AI 기반 반려동물 건강상담 앱 · **스토어 정식 출시** | RN, TS, Toss Payments | [App Store](https://apps.apple.com/kr/app/id6484592134) · [Play Store](https://play.google.com/store/apps/details?id=com.anlicy.petdoctor) |
