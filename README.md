@@ -8,7 +8,7 @@
 
 ## 👋 About Me
 
-OpenAI API와 Python을 활용해 AI 기능을 사용자 경험과 연결하는 개발자입니다. 현재 주식 자동매매 프로그램에서 LLM으로 후보를 선정하고, 별도 세션에서 시세 변화와 시장 참여자 데이터를 바탕으로 거래 판단을 평가해 다음 후보 선정에 반영하는 흐름을 개발하고 있습니다. Electron-React 화면과 독립 Python 엔진을 나누어 설계하고 WebSocket 시세, SQLite 주문 기록과 예외 처리를 연결했습니다.
+OpenAI API를 업무 데이터와 연결하고, AI가 어떤 근거로 답했는지 사용자가 확인할 수 있게 만드는 개발자입니다. 개인 프로젝트 [KIS AI Trading](https://github.com/juhyunk0820/kis-ai-trading)에서는 Python과 SQLite로 만든 첫 버전을 Node.js와 PostgreSQL 기반 홈 서버로 옮겼습니다. 웹과 Windows 앱에서 같은 주문을 열고, AI가 제안한 내용과 증권사가 실제로 체결한 수량을 대조할 수 있습니다.
 
 AI 기반 실시간 교통안내 팀 프로젝트에서는 공공데이터포털 VDS 데이터의 수집·정제·DB 적재와 A* 알고리즘 구현을 경험했습니다. React, Flask REST API 연계와 LightGBM을 활용한 이 프로젝트로 캡스톤 디자인 우수상(2등)을 받았습니다.
 
@@ -32,13 +32,17 @@ React Native 프론트엔드 개발자로 AI 펫닥터와 Healing Sound를 개�
 
 ## 🚀 Featured Projects
 
-### 주식 자동매매 프로그램 — 주문 기록과 LLM 피드백
+### KIS AI Trading · AI 판단부터 실제 체결까지 추적하는 모의 운용 데스크
 
-> **개인 프로젝트 · 2026.11 – 현재 · 개발 중** | Electron·React 화면과 독립 Python 엔진을 나눠 설계한 Windows 앱입니다.
+> **2026.11 – 현재 · 1인 기획·설계·개발·운영** · 한국투자증권 모의계좌
 
-- **주문 상태 확인** — KIS WebSocket 시세를 화면에 반영하고, 주문별 접수·부분 체결·잔량을 SQLite에 기록해 모의 주문 내역과 대조했습니다.
-- **LLM 오케스트레이션** — OpenAI API로 후보를 선정합니다. 별도 세션에서 보유 기간의 시세 변화와 시장 참여자 매매 데이터를 바탕으로 거래별 판단을 평가하고, 그 결과를 다음 후보 선정 요청에 반영합니다.
-- **예외 처리** — 주문 응답이 유실되면 중복 전송을 차단하도록 구현하고 가상 응답으로 검증했습니다.
+![Node.js](https://img.shields.io/badge/Node.js-236339?style=flat-square&logo=nodedotjs&logoColor=white) ![TypeScript](https://img.shields.io/badge/TypeScript-245F9F?style=flat-square&logo=typescript&logoColor=white) ![PostgreSQL + pgvector](https://img.shields.io/badge/PostgreSQL%20%2B%20pgvector-335875?style=flat-square&logo=postgresql&logoColor=white) ![OpenAI API](https://img.shields.io/badge/OpenAI%20API-16564E?style=flat-square) ![Docker](https://img.shields.io/badge/Docker-146AB6?style=flat-square&logo=docker&logoColor=white)
+
+- **주문 대조** — “10주를 주문하면 몇 주를 산 걸까?” 접수와 누적 체결을 구분하고, 응답을 놓치면 재전송을 보류합니다.
+- **AX 자동화** — 합성 질문 3개의 근거 조회를 총 **12회에서 3회**로 줄였습니다. [내부 SQL과 지연 시간도 함께 측정했습니다.](https://github.com/juhyunk0820/kis-ai-trading/blob/b8086a41d8c95385409f0c7e998528db083ae3e4/docs/ax-benchmark.md)
+- **GraphRAG 평가** — 고정 응답은 두 방식 모두 **27/30**을 통과했습니다. [선별 실험의 표본과 비용을 검토해 선택 기능으로 제공했습니다.](https://github.com/juhyunk0820/kis-ai-trading/blob/b8086a41d8c95385409f0c7e998528db083ae3e4/docs/design-notes/v0.7.0/validation.md)
+
+[Notion 상세 사례](https://juhyunkang-portfolio.notion.site/422595a00da98110be3ec4ec1bce4aff) · [합성 계좌 데모](https://juhkang-lab.tail85afb5.ts.net/projects/kis-ai-trading) · [소스와 테스트](https://github.com/juhyunk0820/kis-ai-trading)
 
 ---
 ### AI 펫닥터 — 반려동물 건강상담 앱
@@ -67,7 +71,7 @@ React Native 프론트엔드 개발자로 AI 펫닥터와 Healing Sound를 개�
 
 ### AI / Data & Backend
 
-Python · OpenAI API · WebSocket · SQLite · Flask REST API · LightGBM (팀 프로젝트) · Spring Boot · A*
+Python · OpenAI API · Node.js · PostgreSQL · pgvector · WebSocket · SQLite · Flask REST API · LightGBM (팀 프로젝트) · Spring Boot · A*
 
 **Mobile / Frontend**
 <br/>
@@ -102,6 +106,7 @@ Python · OpenAI API · WebSocket · SQLite · Flask REST API · LightGBM (팀 �
 
 | Project | Description | Tech | Link |
 |---------|-------------|------|------|
+| **KIS AI Trading** | 국내·미국 주식 모의 운용과 AI 판단 근거 추적 | TypeScript, PostgreSQL, OpenAI API, Docker | [Repo](https://github.com/juhyunk0820/kis-ai-trading) · [Demo](https://juhkang-lab.tail85afb5.ts.net/projects/kis-ai-trading) |
 | **AI 펫닥터** | 대모산개발단 프리랜서 · AI 기반 반려동물 건강상담 앱 · **스토어 정식 출시** | RN, TS, Toss Payments | [App Store](https://apps.apple.com/kr/app/id6484592134) · [Play Store](https://play.google.com/store/apps/details?id=com.anlicy.petdoctor) |
 | **AI 기반 실시간 교통안내 시스템** | VDS 수집·정제·결측 보완·A* 구현 · **캡스톤 우수상(2등)** | React, Flask REST 연계, LightGBM, A* | [FE](https://github.com/AI-based-ETA/Capstone_Kakaomap) · [Org](https://github.com/AI-based-ETA) |
 | **Healing Sound** | 대모산개발단 프리랜서 · Android 웰니스 디바이스 BLE 연동 앱 · 고객 시연 후 BLE PoC 납품 | RN, BLE, 로컬 DB | *private* |
