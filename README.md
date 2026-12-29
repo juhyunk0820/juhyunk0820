@@ -10,7 +10,7 @@
 
 AI 기능을 만들고, 직접 운영하는 서버에 올리고, 결과를 수치로 확인하는 개발자입니다. 집 데스크탑을 홈 서버로 바꿔 배포와 복구를 자동화했고, 그 위에서 GraphRAG와 AI 주식 운용 시스템을 만들고 있습니다. 구현에는 Claude Code 같은 AI 코딩 도구를 함께 씁니다. 문제 정의와 배포 기준, 운영 반영은 직접 결정합니다.
 
-개인 프로젝트 [KIS AI Trading](https://github.com/juhyunk0820/kis-ai-trading)에서는 Python과 SQLite로 만든 첫 버전을 Node.js와 PostgreSQL 기반 홈 서버로 옮겼습니다. 웹과 Windows 앱에서 같은 주문을 열고, AI가 제안한 내용과 증권사가 실제로 체결한 수량을 대조할 수 있습니다.
+AI가 업무를 처리한 뒤에도 사용자가 근거와 실행 결과를 확인할 수 있도록 설계합니다. 개인 프로젝트 [KIS AI Trading](https://github.com/juhyunk0820/kis-ai-trading)에서는 “지금 보이는 기사와 장전 AI가 읽은 기사가 같을까?”라는 질문에서 출발해 당시의 입력과 기사 판본을 연결했습니다. 외부 AI도 같은 주문 기록을 조회할 수 있도록 MCP 서버를 직접 구현했습니다.
 
 AI 기반 실시간 교통안내 팀 프로젝트에서는 공공데이터포털 VDS 데이터의 수집·정제·DB 적재와 A* 알고리즘 구현을 경험했습니다. React, Flask REST API 연계와 LightGBM을 활용한 이 프로젝트로 캡스톤 디자인 우수상(2등)을 받았습니다.
 
@@ -51,15 +51,16 @@ React Native 프론트엔드 개발자로 AI 펫닥터와 Healing Sound를 개�
 
 ---
 
-### KIS AI Trading · AI 판단부터 실제 체결까지 추적하는 모의 운용 데스크
+### KIS AI Trading · AI가 읽은 기사부터 모의 주문의 체결까지
 
 > **2026.11 – 현재 · 1인 기획·설계·개발·운영** · 한국투자증권 모의계좌
 
 ![Node.js](https://img.shields.io/badge/Node.js-236339?style=flat-square&logo=nodedotjs&logoColor=white) ![TypeScript](https://img.shields.io/badge/TypeScript-245F9F?style=flat-square&logo=typescript&logoColor=white) ![PostgreSQL + pgvector](https://img.shields.io/badge/PostgreSQL%20%2B%20pgvector-335875?style=flat-square&logo=postgresql&logoColor=white) ![OpenAI API](https://img.shields.io/badge/OpenAI%20API-16564E?style=flat-square) ![Docker](https://img.shields.io/badge/Docker-146AB6?style=flat-square&logo=docker&logoColor=white)
 
-- **주문 대조** — “10주를 주문하면 몇 주를 산 걸까?” 접수와 누적 체결을 구분하고, 응답을 놓치면 재전송을 보류합니다.
-- **AX 자동화** — 합성 질문 3개의 근거 조회를 총 **12회에서 3회**로 줄였습니다. [내부 SQL과 지연 시간도 함께 측정했습니다.](https://github.com/juhyunk0820/kis-ai-trading/blob/b8086a41d8c95385409f0c7e998528db083ae3e4/docs/ax-benchmark.md)
-- **GraphRAG 평가** — 고정 응답은 두 방식 모두 **27/30**을 통과했습니다. [선별 실험의 표본과 비용을 검토해 선택 기능으로 제공했습니다.](https://github.com/juhyunk0820/kis-ai-trading/blob/b8086a41d8c95385409f0c7e998528db083ae3e4/docs/design-notes/v0.7.0/validation.md)
+- **[금융 온톨로지와 GraphRAG](https://juhyunkang-portfolio.notion.site/422595a00da98110be3ec4ec1bce4aff)** · PostgreSQL 지식 그래프에서 종목을 언급한 기사와 AI에 실제 전달한 판본을 구분했습니다.
+- **[AX 업무 자동화](https://github.com/juhyunk0820/kis-ai-trading/blob/b8086a41d8c95385409f0c7e998528db083ae3e4/docs/ax-benchmark.md)** · 주문 경위와 보류 사유 등을 조사하는 합성 3문항의 근거 조회를 **12회에서 3회**로 줄였습니다. 내부 SQL은 12회에서 31회로 늘었습니다.
+- **[직접 만든 MCP 서버](https://github.com/juhyunk0820/kis-ai-trading/blob/b8086a41d8c95385409f0c7e998528db083ae3e4/src/mcp.ts#L75-L185)** · 앱과 조회 로직을 공유하고 외부에는 읽기 도구 32개만 열었습니다. 채팅의 변경 요청은 앱에서 오너가 승인합니다.
+- **[LLMOps](https://github.com/juhyunk0820/kis-ai-trading/blob/b8086a41d8c95385409f0c7e998528db083ae3e4/src/quality-experiment.ts#L176-L196)** · 새 모델이 이전에 맞힌 문항을 틀리거나 비용·응답 지연 기준을 넘으면 교체를 보류합니다.
 
 [Notion 상세 사례](https://juhyunkang-portfolio.notion.site/422595a00da98110be3ec4ec1bce4aff) · [합성 계좌 데모](https://juhkang-lab.tail85afb5.ts.net/projects/kis-ai-trading) · [소스와 테스트](https://github.com/juhyunk0820/kis-ai-trading)
 
@@ -133,7 +134,7 @@ RAG · GraphRAG · MCP · WebSocket · SQLite · Flask REST API · LightGBM (팀
 | Project | Description | Tech | Link |
 |---------|-------------|------|------|
 | **Juhkang Lab** | 홈 서버 배포·복구와 GraphRAG · **운영 중** | Next.js, PostgreSQL, OpenAI API, Docker | [Demo](https://juhkang-lab.tail85afb5.ts.net/) · [Repo](https://github.com/juhyunk0820/lab) |
-| **KIS AI Trading** | 국내·미국 주식 모의 운용과 AI 판단 근거 추적 | TypeScript, PostgreSQL, OpenAI API, Docker | [Repo](https://github.com/juhyunk0820/kis-ai-trading) · [Demo](https://juhkang-lab.tail85afb5.ts.net/projects/kis-ai-trading) |
+| **KIS AI Trading** | 국내·미국 모의 운용의 AI 판단 근거 추적과 검증 | TypeScript, PostgreSQL, GraphRAG, MCP, LLMOps | [Repo](https://github.com/juhyunk0820/kis-ai-trading) · [Demo](https://juhkang-lab.tail85afb5.ts.net/projects/kis-ai-trading) |
 | **아라드리서치** | 게임 패치 근거 검색 · 고정 질문 36개 중 상위 3개 문서에 정답 근거가 든 질문 **4개 → 36개** | Python, Cloudflare Workers, BM25, RAG | [Service](https://aradrsh.xyz/) |
 | **AI 펫닥터** | 대모산개발단 프리랜서 · AI 기반 반려동물 건강상담 앱 · **스토어 정식 출시** | RN, TS, Toss Payments | [App Store](https://apps.apple.com/kr/app/id6484592134) · [Play Store](https://play.google.com/store/apps/details?id=com.anlicy.petdoctor) |
 | **AI 기반 실시간 교통안내 시스템** | VDS 수집·정제·결측 보완·A* 구현 · **캡스톤 우수상(2등)** | React, Flask REST 연계, LightGBM, A* | [FE](https://github.com/AI-based-ETA/Capstone_Kakaomap) · [Org](https://github.com/AI-based-ETA) |
