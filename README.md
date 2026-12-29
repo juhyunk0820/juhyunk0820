@@ -10,6 +10,8 @@
 
 AI 기능을 만들고, 직접 운영하는 서버에 올리고, 결과를 수치로 확인하는 개발자입니다. 집 데스크탑을 홈 서버로 바꿔 배포와 복구를 자동화했고, 그 위에서 GraphRAG와 AI 주식 운용 시스템을 만들고 있습니다. 구현에는 Claude Code 같은 AI 코딩 도구를 함께 씁니다. 문제 정의와 배포 기준, 운영 반영은 직접 결정합니다.
 
+개인 프로젝트 [KIS AI Trading](https://github.com/juhyunk0820/kis-ai-trading)에서는 Python과 SQLite로 만든 첫 버전을 Node.js와 PostgreSQL 기반 홈 서버로 옮겼습니다. 웹과 Windows 앱에서 같은 주문을 열고, AI가 제안한 내용과 증권사가 실제로 체결한 수량을 대조할 수 있습니다.
+
 AI 기반 실시간 교통안내 팀 프로젝트에서는 공공데이터포털 VDS 데이터의 수집·정제·DB 적재와 A* 알고리즘 구현을 경험했습니다. React, Flask REST API 연계와 LightGBM을 활용한 이 프로젝트로 캡스톤 디자인 우수상(2등)을 받았습니다.
 
 React Native 프론트엔드 개발자로 AI 펫닥터와 Healing Sound를 개발했고, AI 펫닥터는 양대 스토어 출시와 후속 개선까지 이어갔습니다. AI 펫닥터에서는 8인 팀의 앱 프론트엔드를 단독 담당했으며, 백엔드와 AI 모델은 별도 담당자가 개발했습니다. 고객·백엔드·디자이너와 범위와 일정을 조율하고 PASS 본인인증, Toss Payments 결제, Firebase 알림과 SSE 응답 처리 등을 연동했습니다.
@@ -31,7 +33,7 @@ React Native 프론트엔드 개발자로 AI 펫닥터와 Healing Sound를 개�
 
 ## 🚀 Featured Projects
 
-### 🧪 Juhkang Lab — 근거로 답하고, 실패하면 되돌리는 AI 운영 플랫폼
+### Juhkang Lab — 근거로 답하고, 실패하면 되돌리는 AI 운영 플랫폼
 
 > **개인 프로젝트 · 2026.11 – 현재 · 운영 중** | 집 Windows 데스크탑 한 대에서 여러 AI·웹 프로젝트를 배포하고 복구합니다. 프로젝트 기록을 지식 그래프로 잇고, 찾은 근거로만 답하는 GraphRAG를 프레임워크 없이 구현했습니다. 질문 25개를 3번씩 물은 자체 시험에서 **75번 중 71번(94.7%)** 맞았습니다.
 
@@ -49,17 +51,17 @@ React Native 프론트엔드 개발자로 AI 펫닥터와 Healing Sound를 개�
 
 ---
 
-### 📈 KIS AI Trading — AI는 제안하고, 규칙과 사람이 실행하는 운용 시스템
+### KIS AI Trading · AI 판단부터 실제 체결까지 추적하는 모의 운용 데스크
 
-> **개인 프로젝트 · 2026.11 – 현재 · 모의계좌 운용 중** | 장 시작 전 AI가 종목·수량·가격을 제안하고, 서버가 위임 한도와 정지 조건을 확인한 뒤 주문합니다. 실전 계좌 주문은 아직 하지 않았습니다.
+> **2026.11 – 현재 · 1인 기획·설계·개발·운영** · 한국투자증권 모의계좌
 
-- **권한 분리** — AI 대화의 주문·설정 변경은 확인 카드로만 만들고, 오너가 승인해야 실행됩니다.
-- **사후 채점** — 판단을 1·5·20거래일 뒤 가격으로 평가하고, 성적이 나쁘면 서버가 매수를 줄이거나 멈춥니다.
-- **중복 주문 방지** — 주문 의도를 먼저 저장하고 체결을 대조합니다. 동시 요청 2건에 전송은 1건인지 CI에서 시험합니다.
+![Node.js](https://img.shields.io/badge/Node.js-236339?style=flat-square&logo=nodedotjs&logoColor=white) ![TypeScript](https://img.shields.io/badge/TypeScript-245F9F?style=flat-square&logo=typescript&logoColor=white) ![PostgreSQL + pgvector](https://img.shields.io/badge/PostgreSQL%20%2B%20pgvector-335875?style=flat-square&logo=postgresql&logoColor=white) ![OpenAI API](https://img.shields.io/badge/OpenAI%20API-16564E?style=flat-square) ![Docker](https://img.shields.io/badge/Docker-146AB6?style=flat-square&logo=docker&logoColor=white)
 
-`Agent Tool Calling` `Human-in-the-loop` `RAG (pgvector)` `MCP` `LLMOps`
+- **주문 대조** — “10주를 주문하면 몇 주를 산 걸까?” 접수와 누적 체결을 구분하고, 응답을 놓치면 재전송을 보류합니다.
+- **AX 자동화** — 합성 질문 3개의 근거 조회를 총 **12회에서 3회**로 줄였습니다. [내부 SQL과 지연 시간도 함께 측정했습니다.](https://github.com/juhyunk0820/kis-ai-trading/blob/b8086a41d8c95385409f0c7e998528db083ae3e4/docs/ax-benchmark.md)
+- **GraphRAG 평가** — 고정 응답은 두 방식 모두 **27/30**을 통과했습니다. [선별 실험의 표본과 비용을 검토해 선택 기능으로 제공했습니다.](https://github.com/juhyunk0820/kis-ai-trading/blob/b8086a41d8c95385409f0c7e998528db083ae3e4/docs/design-notes/v0.7.0/validation.md)
 
-**[데모](https://juhkang-lab.tail85afb5.ts.net/projects/kis-ai-trading)** · **[코드](https://github.com/juhyunk0820/kis-ai-trading)**
+[Notion 상세 사례](https://juhyunkang-portfolio.notion.site/422595a00da98110be3ec4ec1bce4aff) · [합성 계좌 데모](https://juhkang-lab.tail85afb5.ts.net/projects/kis-ai-trading) · [소스와 테스트](https://github.com/juhyunk0820/kis-ai-trading)
 
 ---
 
@@ -95,7 +97,7 @@ React Native 프론트엔드 개발자로 AI 펫닥터와 Healing Sound를 개�
 <img src="https://img.shields.io/badge/PostgreSQL_·_pgvector-4169E1?style=for-the-badge&logo=postgresql&logoColor=white" alt="PostgreSQL, pgvector" />
 <img src="https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Docker" />
 
-RAG · GraphRAG · MCP · WebSocket · Flask REST API · LightGBM (팀 프로젝트) · Spring Boot · A*
+RAG · GraphRAG · MCP · WebSocket · SQLite · Flask REST API · LightGBM (팀 프로젝트) · Spring Boot · A*
 
 **Mobile / Frontend**
 <br/>
@@ -131,7 +133,7 @@ RAG · GraphRAG · MCP · WebSocket · Flask REST API · LightGBM (팀 프로젝
 | Project | Description | Tech | Link |
 |---------|-------------|------|------|
 | **Juhkang Lab** | 홈 서버 배포·복구와 GraphRAG · **운영 중** | Next.js, PostgreSQL, OpenAI API, Docker | [Demo](https://juhkang-lab.tail85afb5.ts.net/) · [Repo](https://github.com/juhyunk0820/lab) |
-| **KIS AI Trading** | AI 판단·승인·사후 채점을 잇는 주식 운용 · **모의계좌** | Node.js, pgvector, React Native Windows | [Repo](https://github.com/juhyunk0820/kis-ai-trading) |
+| **KIS AI Trading** | 국내·미국 주식 모의 운용과 AI 판단 근거 추적 | TypeScript, PostgreSQL, OpenAI API, Docker | [Repo](https://github.com/juhyunk0820/kis-ai-trading) · [Demo](https://juhkang-lab.tail85afb5.ts.net/projects/kis-ai-trading) |
 | **아라드리서치** | 게임 패치 근거 검색 · 고정 질문 36개 중 상위 3개 문서에 정답 근거가 든 질문 **4개 → 36개** | Python, Cloudflare Workers, BM25, RAG | [Service](https://aradrsh.xyz/) |
 | **AI 펫닥터** | 대모산개발단 프리랜서 · AI 기반 반려동물 건강상담 앱 · **스토어 정식 출시** | RN, TS, Toss Payments | [App Store](https://apps.apple.com/kr/app/id6484592134) · [Play Store](https://play.google.com/store/apps/details?id=com.anlicy.petdoctor) |
 | **AI 기반 실시간 교통안내 시스템** | VDS 수집·정제·결측 보완·A* 구현 · **캡스톤 우수상(2등)** | React, Flask REST 연계, LightGBM, A* | [FE](https://github.com/AI-based-ETA/Capstone_Kakaomap) · [Org](https://github.com/AI-based-ETA) |
