@@ -1,6 +1,6 @@
 # Juhyun Kang (강주현)
 
-**AI 응용 개발 · Python · OpenAI API** | AI 기능과 데이터를 실제 제품에 연결하는 개발자
+**AI Engineer · FDE · AX** | AI의 답은 근거로 제한하고, 실행은 규칙으로 묶고, 실패하면 되돌릴 수 있게 운영합니다
 
 📍 Seoul, Korea · 🎓 세종대학교 컴퓨터공학과 (2019.03–2026.02, 졸업) · 📱 iOS / Android
 
@@ -8,7 +8,7 @@
 
 ## 👋 About Me
 
-OpenAI API와 Python을 활용해 AI 기능을 사용자 경험과 연결하는 개발자입니다. 현재 주식 자동매매 프로그램에서 LLM으로 후보를 선정하고, 별도 세션에서 시세 변화와 시장 참여자 데이터를 바탕으로 거래 판단을 평가해 다음 후보 선정에 반영하는 흐름을 개발하고 있습니다. Electron-React 화면과 독립 Python 엔진을 나누어 설계하고 WebSocket 시세, SQLite 주문 기록과 예외 처리를 연결했습니다.
+AI 기능을 만들고, 직접 운영하는 서버에 올리고, 결과를 수치로 확인하는 개발자입니다. 집 데스크탑을 홈 서버로 바꿔 배포와 복구를 자동화했고, 그 위에서 GraphRAG와 AI 주식 운용 시스템을 만들고 있습니다. 구현에는 Claude Code 같은 AI 코딩 도구를 함께 씁니다. 문제 정의와 배포 기준, 운영 반영은 직접 결정합니다.
 
 AI 기반 실시간 교통안내 팀 프로젝트에서는 공공데이터포털 VDS 데이터의 수집·정제·DB 적재와 A* 알고리즘 구현을 경험했습니다. React, Flask REST API 연계와 LightGBM을 활용한 이 프로젝트로 캡스톤 디자인 우수상(2등)을 받았습니다.
 
@@ -25,22 +25,44 @@ React Native 프론트엔드 개발자로 AI 펫닥터와 Healing Sound를 개�
 - 🛠 **Expo / React Native CLI / EAS** 세 가지 환경 모두 실전 경험
 - 🧩 BLE, 소셜 로그인(Apple/Kakao/Google), 결제(Toss Payments), 본인인증(PASS) 연동 경험
 - 🔁 **GitHub Actions + Fastlane** 및 **EAS Build/Submit** 기반 CI/CD 구축 경험
-- 🖥 **개인 랩 사이트 운영** — Docker로 개발·운영 환경을 분리하고, GitHub Actions의 빌드 결과와 후보 웹의 HTTP 응답을 확인한 뒤 운영 버전을 교체합니다. 전환에 실패하면 이전 이미지로 복구합니다.
 - 🧮 A* 알고리즘 구현, 공공데이터포털 VDS 수집·정제·DB 인덱싱 경험
 
 ---
 
 ## 🚀 Featured Projects
 
-### 주식 자동매매 프로그램 — 주문 기록과 LLM 피드백
+### 🧪 Juhkang Lab — 근거로 답하고, 실패하면 되돌리는 AI 운영 플랫폼
 
-> **개인 프로젝트 · 2026.11 – 현재 · 개발 중** | Electron·React 화면과 독립 Python 엔진을 나눠 설계한 Windows 앱입니다.
+> **개인 프로젝트 · 2026.11 – 현재 · 운영 중** | 집 Windows 데스크탑 한 대에서 여러 AI·웹 프로젝트를 배포하고 복구합니다. 프로젝트 기록을 지식 그래프로 잇고, 찾은 근거로만 답하는 GraphRAG를 프레임워크 없이 구현했습니다. 질문 25개를 3번씩 물은 자체 시험에서 **75번 중 71번(94.7%)** 맞았습니다.
 
-- **주문 상태 확인** — KIS WebSocket 시세를 화면에 반영하고, 주문별 접수·부분 체결·잔량을 SQLite에 기록해 모의 주문 내역과 대조했습니다.
-- **LLM 오케스트레이션** — OpenAI API로 후보를 선정합니다. 별도 세션에서 보유 기간의 시세 변화와 시장 참여자 매매 데이터를 바탕으로 거래별 판단을 평가하고, 그 결과를 다음 후보 선정 요청에 반영합니다.
-- **예외 처리** — 주문 응답이 유실되면 중복 전송을 차단하도록 구현하고 가상 응답으로 검증했습니다.
+| 답변 정확도 | 응답 시간(중앙값) | 질문당 비용(추정) | 병합 → 릴리스(중앙값, 16회) |
+|:---:|:---:|:---:|:---:|
+| **94.7%** | **1.8초** | **약 $0.002** | **5.3분** |
+
+<sub>2026-12-28, 개선에 사용한 질문으로 측정했습니다. [시험 조건과 한계](https://github.com/juhyunk0820/lab/blob/main/docs/graphrag.md#확인한-것과-못-한-것)</sub>
+
+`GraphRAG` `Knowledge Graph` `Structured Output` `LLM Evaluation` `Self-hosted CD` `Rollback`
+
+<img src="https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=nextdotjs&logoColor=white" alt="Next.js" /> <img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript" /> <img src="https://img.shields.io/badge/OpenAI_API-412991?style=for-the-badge" alt="OpenAI API" /> <img src="https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white" alt="PostgreSQL" /> <img src="https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Docker" />
+
+**[데모 열기](https://juhkang-lab.tail85afb5.ts.net/)** · **[지식 그래프](https://juhkang-lab.tail85afb5.ts.net/projects/lab-graph)** · **[코드](https://github.com/juhyunk0820/lab)** · **[노션 포트폴리오](https://juhyunkang-portfolio.notion.site/)**
 
 ---
+
+### 📈 KIS AI Trading — AI는 제안하고, 규칙과 사람이 실행하는 운용 시스템
+
+> **개인 프로젝트 · 2026.11 – 현재 · 모의계좌 운용 중** | 장 시작 전 AI가 종목·수량·가격을 제안하고, 서버가 위임 한도와 정지 조건을 확인한 뒤 주문합니다. 실전 계좌 주문은 아직 하지 않았습니다.
+
+- **권한 분리** — AI 대화의 주문·설정 변경은 확인 카드로만 만들고, 오너가 승인해야 실행됩니다.
+- **사후 채점** — 판단을 1·5·20거래일 뒤 가격으로 평가하고, 성적이 나쁘면 서버가 매수를 줄이거나 멈춥니다.
+- **중복 주문 방지** — 주문 의도를 먼저 저장하고 체결을 대조합니다. 동시 요청 2건에 전송은 1건인지 CI에서 시험합니다.
+
+`Agent Tool Calling` `Human-in-the-loop` `RAG (pgvector)` `MCP` `LLMOps`
+
+**[데모](https://juhkang-lab.tail85afb5.ts.net/projects/kis-ai-trading)** · **[코드](https://github.com/juhyunk0820/kis-ai-trading)**
+
+---
+
 ### AI 펫닥터 — 반려동물 건강상담 앱
 
 > **대모산개발단 프리랜서 프로젝트 (2025.11–2026.04)** — 반려동물 건강상담·커머스·멤버십 앱. **8인 팀 중 앱 프론트엔드 단독 담당, 2026.03 양대 스토어 v2.0 출시 및 v2.0.6 개선.** 백엔드·AI 모델은 별도 담당자가 개발했습니다.
@@ -67,7 +89,13 @@ React Native 프론트엔드 개발자로 AI 펫닥터와 Healing Sound를 개�
 
 ### AI / Data & Backend
 
-Python · OpenAI API · WebSocket · SQLite · Flask REST API · LightGBM (팀 프로젝트) · Spring Boot · A*
+<img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python" />
+<img src="https://img.shields.io/badge/OpenAI_API-412991?style=for-the-badge" alt="OpenAI API" />
+<img src="https://img.shields.io/badge/Node.js-5FA04E?style=for-the-badge&logo=nodedotjs&logoColor=white" alt="Node.js" />
+<img src="https://img.shields.io/badge/PostgreSQL_·_pgvector-4169E1?style=for-the-badge&logo=postgresql&logoColor=white" alt="PostgreSQL, pgvector" />
+<img src="https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Docker" />
+
+RAG · GraphRAG · MCP · WebSocket · Flask REST API · LightGBM (팀 프로젝트) · Spring Boot · A*
 
 **Mobile / Frontend**
 <br/>
@@ -102,10 +130,13 @@ Python · OpenAI API · WebSocket · SQLite · Flask REST API · LightGBM (팀 �
 
 | Project | Description | Tech | Link |
 |---------|-------------|------|------|
+| **Juhkang Lab** | 홈 서버 배포·복구와 GraphRAG · **운영 중** | Next.js, PostgreSQL, OpenAI API, Docker | [Demo](https://juhkang-lab.tail85afb5.ts.net/) · [Repo](https://github.com/juhyunk0820/lab) |
+| **KIS AI Trading** | AI 판단·승인·사후 채점을 잇는 주식 운용 · **모의계좌** | Node.js, pgvector, React Native Windows | [Repo](https://github.com/juhyunk0820/kis-ai-trading) |
+| **아라드리서치** | 게임 패치 근거 검색 · 고정 질문 36개 중 상위 3개 문서에 정답 근거가 든 질문 **4개 → 36개** | Python, Cloudflare Workers, BM25, RAG | [Service](https://aradrsh.xyz/) |
 | **AI 펫닥터** | 대모산개발단 프리랜서 · AI 기반 반려동물 건강상담 앱 · **스토어 정식 출시** | RN, TS, Toss Payments | [App Store](https://apps.apple.com/kr/app/id6484592134) · [Play Store](https://play.google.com/store/apps/details?id=com.anlicy.petdoctor) |
 | **AI 기반 실시간 교통안내 시스템** | VDS 수집·정제·결측 보완·A* 구현 · **캡스톤 우수상(2등)** | React, Flask REST 연계, LightGBM, A* | [FE](https://github.com/AI-based-ETA/Capstone_Kakaomap) · [Org](https://github.com/AI-based-ETA) |
 | **Healing Sound** | 대모산개발단 프리랜서 · Android 웰니스 디바이스 BLE 연동 앱 · 고객 시연 후 BLE PoC 납품 | RN, BLE, 로컬 DB | *private* |
-| **Wit** | 여행 동행찾기 앱 · GitHub Actions + Fastlane CI/CD | RN, Expo, Zustand, React Query | [Repo](https://github.com/withtravel/FE-WitCli) |
+| **Wit** | 여행 동행찾기 앱 · GitHub Actions + Fastlane CI/CD | RN, Expo, Zustand, React Query | [Repo](https://github.com/with-travel/FE-Wit-Cli) |
 | **AI 페어링 앱** | AI 궁합 분석 데이팅 앱 · **창업시연대회 3등** | RN CLI, Redux, 네이티브 코드 | *private* |
 | **항공 사고 조회 앱** | 기종·항공사·날짜 검색·필터링 앱 (별도 외주) | RN, React Query, Zustand | [Repo](https://github.com/InquiryingAccident/IA-FE) |
 | **Malsami** | 세종대 자료 게시판 앱 확장 · 모바일 API 협업 · EAS Build/Submit | RN, Expo | *private* |
